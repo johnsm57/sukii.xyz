@@ -14,6 +14,7 @@ import {
   signInWithEmailLink,
 } from "firebase/auth";
 import { auth } from "@/lib/firebase";
+import apiClient from "@/lib/apiClient";
 
 const AuthContext = createContext({});
 
@@ -116,6 +117,13 @@ export const AuthProvider = ({ children }) => {
         password
       );
 
+      // Call backend to create user profile in Firestore
+      try {
+        await apiClient.auth.signup(email, password, displayName);
+      } catch (backendError) {
+        console.error("Backend signup error:", backendError);
+      }
+
       // Send email verification
       const verificationResult = await sendVerificationEmail(result.user);
 
@@ -153,6 +161,14 @@ export const AuthProvider = ({ children }) => {
         throw new Error("Access denied: Admin privileges required");
       }
 
+      // Call backend to create session
+      try {
+        const idToken = await result.user.getIdToken();
+        await apiClient.auth.login(idToken);
+      } catch (backendError) {
+        console.error("Backend login error:", backendError);
+      }
+
       return result;
     } catch (error) {
       console.error("Email login error:", error);
@@ -175,6 +191,13 @@ export const AuthProvider = ({ children }) => {
   // Sign out
   const logout = async () => {
     try {
+      // Call backend logout
+      try {
+        await apiClient.auth.logout();
+      } catch (backendError) {
+        console.error("Backend logout error:", backendError);
+      }
+      
       await signOut(auth);
     } catch (error) {
       console.error("Sign out error:", error);

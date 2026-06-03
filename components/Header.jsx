@@ -22,6 +22,7 @@ export default function Header() {
     { name: "Events", href: "/events" },
     { name: "Testing", href: "/testing" },
     { name: "Careers", href: "/careers" },
+    { name: "Luci", href: "/luci" },
   ];
 
   // Aggressive banner removal function - targets specific iframe
