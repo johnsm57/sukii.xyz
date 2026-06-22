@@ -145,4 +145,20 @@ body {
   body {
     @apply bg-background text-foreground;
     }
+  a, button, [role="button"], .cursor-pointer {
+    }
+
+  @keyframes trail {
+    0% {
+      transform: translate(-50%, -50%) scale(1) rotate(0deg);
+      opacity: 0.8;
+    }
+    100% {
+      transform: translate(calc(-50% + var(--drift)), calc(-50% - 15px)) scale(0) rotate(var(--rot));
+      opacity: 0;
+    }
+  }
+  .animate-trail {
+    animation: trail 0.8s ease-out forwards;
+  }
 }

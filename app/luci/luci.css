@@ -1,0 +1,93 @@
+/* Luci Landing Page Styles */
+
+/* Background */
+.animated-bg {
+  background: radial-gradient(circle at top right, #FFF0F3 0%, #ffffff 60%);
+  position: relative;
+  z-index: 0;
+}
+
+/* Brand Colors */
+.text-brand-pink { color: #F06292; }
+.bg-brand-pink { background-color: #F06292; }
+.bg-brand-soft-pink { background-color: #FFF0F3; }
+
+/* Glitter Text Effect */
+.animate-glitter-text {
+  background: linear-gradient(to right, #F06292 30%, #F48FB1 50%, #F06292 70%);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shine 4s ease-in-out infinite;
+}
+
+/* Background Sparkle Overlay */
+.glitter-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.bg-star {
+  position: absolute;
+  animation: popupSparkle ease-in-out infinite;
+  opacity: 0;
+}
+
+/* Marquee Scroll */
+.animate-marquee {
+  animation: marquee 35s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Keyframe Animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+
+@keyframes twinkle {
+  0%, 100% { transform: scale(0.6) rotate(0deg); opacity: 0.4; }
+  50% { transform: scale(1.2) rotate(20deg); opacity: 1; }
+}
+
+@keyframes popupSparkle {
+  0% { transform: scale(0) rotate(0deg); opacity: 0; }
+  20% { transform: scale(1.2) rotate(45deg); opacity: 0.8; }
+  40% { transform: scale(0) rotate(90deg); opacity: 0; }
+  100% { transform: scale(0) rotate(90deg); opacity: 0; }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Mobile Responsive Tweaks */
+@media (max-width: 640px) {
+  .animate-marquee {
+    animation-duration: 20s;
+  }
+}
+
+/* Custom Cursor Scoped to Luci Pages */
+.luci-theme {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' style='font-size:32px;'%3E%3Ctext x='24' y='32' text-anchor='middle' transform='rotate(330 24 24)'%3E💄%3C/text%3E%3C/svg%3E") 10 10, auto;
+}
+.luci-theme a,
+.luci-theme button,
+.luci-theme [role="button"],
+.luci-theme .cursor-pointer {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' style='font-size:32px;'%3E%3Ctext x='24' y='32' text-anchor='middle' transform='rotate(330 24 24)'%3E💄%3C/text%3E%3C/svg%3E") 10 10, pointer !important;
+}

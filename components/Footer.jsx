@@ -70,38 +70,43 @@ export default function Footer() {
           <div className="flex items-center gap-4">
             <Link
               href="#"
-              className="hover:text-gray-300 transition-colors duration-200"
+              className="group relative hover:text-gray-300 transition-colors duration-200"
               aria-label="Facebook"
             >
               <Facebook className="w-5 h-5" />
+              <span className="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Coming soon</span>
             </Link>
             <Link
               href="#"
-              className="hover:text-gray-300 transition-colors duration-200"
+              className="group relative hover:text-gray-300 transition-colors duration-200"
               aria-label="Instagram"
             >
               <Instagram className="w-5 h-5" />
+              <span className="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Coming soon</span>
             </Link>
             <Link
-              href="https://www.tiktok.com/@nuru_labs"
-              className="hover:text-gray-300 transition-colors duration-200"
+              href="#"
+              className="group relative hover:text-gray-300 transition-colors duration-200"
               aria-label="TikTok"
             >
               <TikTokIcon className="w-5 h-5" />
+              <span className="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Coming soon</span>
             </Link>
             <Link
               href="#"
-              className="hover:text-gray-300 transition-colors duration-200"
+              className="group relative hover:text-gray-300 transition-colors duration-200"
               aria-label="LinkedIn"
             >
               <Linkedin className="w-5 h-5" />
+              <span className="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Coming soon</span>
             </Link>
             <Link
               href="#"
-              className="hover:text-gray-300 transition-colors duration-200"
+              className="group relative hover:text-gray-300 transition-colors duration-200"
               aria-label="YouTube"
             >
               <Youtube className="w-5 h-5" />
+              <span className="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Coming soon</span>
             </Link>
           </div>
         </div>
@@ -114,13 +119,13 @@ export default function Footer() {
           <span>© 2025 Nuru Labs. All rights reserved.</span>
           <div className="flex items-center gap-4">
             <Link
-              href="#"
+              href="/luci/privacy"
               className="hover:text-white transition-colors duration-200 underline underline-offset-2"
             >
               Privacy Policy
             </Link>
             <Link
-              href="#"
+              href="/luci/terms"
               className="hover:text-white transition-colors duration-200 underline underline-offset-2"
             >
               Terms of Service

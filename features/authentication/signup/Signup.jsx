@@ -197,14 +197,14 @@ export default function Signup() {
                   <div className="text-sm text-gray-400">
                     By signing up, you agree to our{" "}
                     <Link
-                      href="#"
+                      href="/luci/terms"
                       className="text-white underline hover:text-purple-300 transition-colors"
                     >
                       Terms of Service
                     </Link>{" "}
                     and{" "}
                     <Link
-                      href="#"
+                      href="/luci/privacy"
                       className="text-white underline hover:text-purple-300 transition-colors"
                     >
                       Privacy Policy
