@@ -1,5 +1,38 @@
 export const careersData = [
   {
+    id: 9,
+    title: "Business Scout",
+    job_name: "business_scout",
+    category: "Growth & Partnerships",
+    location: "Remote / Field-Based (Philippines)",
+    type: "Independent Contractor (Commission-Based)",
+    salary: "Commission-based earnings",
+    description:
+      "Join Luci's Scout Program as a Business Scout and help grow our network of beauty and wellness businesses. You'll introduce business owners to Luci, generate qualified referrals, and represent the brand in your local community.",
+    responsibilities: [
+      "Identify and connect with beauty and wellness businesses.",
+      "Introduce Luci and its benefits to business owners.",
+      "Submit qualified business referrals.",
+      "Build and maintain positive business relationships.",
+      "Represent the Luci brand professionally.",
+    ],
+    requirements: [
+      "At least 18 years old.",
+      "Strong communication and interpersonal skills.",
+      "Self-motivated and organized.",
+      "Comfortable meeting and talking with business owners.",
+    ],
+    niceToHave: [
+      "Sales or business development experience is a plus but not required.",
+    ],
+    benefits: [
+      "Flexible schedule.",
+      "Commission-based earnings.",
+      "Training and onboarding.",
+      "Growth opportunities within Luci.",
+    ],
+  },
+  {
     id: 1,
     title: "Marketing Executive",
     job_name: "marketing_executive",

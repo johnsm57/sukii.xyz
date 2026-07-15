@@ -187,7 +187,7 @@ const JobDetailPage = () => {
                     key={idx}
                     className="flex items-start gap-3 text-gray-300"
                   >
-                    <span className="text-purple-400 mt-1 flex-shrink-0">
+                    <span className="text-purple-400 flex-shrink-0">
                       ✓
                     </span>
                     <span>{resp}</span>
@@ -212,7 +212,7 @@ const JobDetailPage = () => {
                     key={idx}
                     className="flex items-start gap-3 text-gray-300"
                   >
-                    <span className="text-green-400 mt-1 flex-shrink-0">•</span>
+                    <span className="text-green-400 flex-shrink-0">•</span>
                     <span>{req}</span>
                   </li>
                 ))}
@@ -236,7 +236,7 @@ const JobDetailPage = () => {
                       key={idx}
                       className="flex items-start gap-3 text-gray-300"
                     >
-                      <span className="text-blue-400 mt-1 flex-shrink-0">
+                      <span className="text-blue-400 flex-shrink-0">
                         +
                       </span>
                       <span>{item}</span>
@@ -263,7 +263,7 @@ const JobDetailPage = () => {
                       key={idx}
                       className="flex items-start gap-3 text-gray-300"
                     >
-                      <span className="text-yellow-400 mt-1 flex-shrink-0">
+                      <span className="text-yellow-400 flex-shrink-0">
                         ★
                       </span>
                       <span>{benefit}</span>
