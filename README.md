@@ -16,6 +16,10 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+### Luci referral administration
+
+The referral dashboard is available at `/admin-panel-7eX23W/referrals`. It verifies admins against the sukii.xyz Firebase project and reads Luci referral records from the separate `luci-app-443ca` Firebase project. Configure `LUCI_FIREBASE_SERVICE_ACCOUNT_JSON` with a server-only service account for `luci-app-443ca` before using the dashboard; never expose or commit that credential.
+
 You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

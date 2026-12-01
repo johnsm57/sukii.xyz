@@ -1,5 +1,6 @@
-import React from "react";
+import React, { Suspense } from "react";
 import EmojiTrail from "./EmojiTrail";
+import ReferralInvite from "./ReferralInvite";
 
 /* ─── Data Constants ─── */
 const STAR_PATH = "M12 0C12 6.627 17.373 12 24 12C17.373 12 12 17.373 12 24C12 17.373 6.627 12 0 12C6.627 12 12 6.627 12 0Z";
@@ -112,6 +113,8 @@ const StarRatingIcon = () => (
 export const metadata = {
   title: "Luci - Your All-in-One Beauty App | Discover, Book & Glow",
   description: "Find top salons, talented beauty professionals, and personalized recommendations. Download Luci on iOS and Android.",
+  // Referral links (/luci?ref=CODE) all point search engines to this one page.
+  alternates: { canonical: "https://www.sukii.xyz/luci" },
 };
 
 /* ─── Main Component ─── */
@@ -147,6 +150,10 @@ export default function Luci() {
               <div className="flex items-center mb-6 justify-center lg:justify-start">
                 <img src="/luci/luci-logo.png" alt="Luci Logo" className="w-12 h-12 object-contain" />
               </div>
+              {/* Shown only for referral links (?ref=CODE); the rest of the page stays static */}
+              <Suspense fallback={null}>
+                <ReferralInvite />
+              </Suspense>
               <h1 className="text-4xl sm:text-5xl md:text-7xl font-semibold text-gray-900 leading-[1.1] tracking-tight mb-6">
                 Find your glow <br />
                 with{" "}

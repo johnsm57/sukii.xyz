@@ -2,6 +2,7 @@
 
 // EventDashboard.js
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { Plus, Calendar, Users, MapPin } from "lucide-react";
 import StatsCard from "./components/StatsCard";
 import EventCard from "./components/EventCard";
@@ -174,6 +175,12 @@ const EventDashboard = () => {
               <Plus className="w-5 h-5" />
               Create Event
             </button>
+            <Link
+              href="/admin-panel-7eX23W/referrals"
+              className="ml-3 rounded-xl border border-slate-600 px-5 py-3 font-semibold text-white hover:bg-slate-700"
+            >
+              Luci Referrals
+            </Link>
           </div>
         </div>
       </div>

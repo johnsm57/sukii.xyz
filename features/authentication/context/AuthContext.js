@@ -15,10 +15,9 @@ import {
 } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import apiClient from "@/lib/apiClient";
+import { isAdminEmail } from "../adminAccess";
 
 const AuthContext = createContext({});
-
-const adminEmails = ["johnsonivsamuel@gmail.com", "gurwinx766@gmail.com"];
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
@@ -29,7 +28,7 @@ export const AuthProvider = ({ children }) => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setUser(user);
       if (user && user.email) {
-        const adminStatus = adminEmails.includes(user.email.toLowerCase());
+        const adminStatus = isAdminEmail(user.email);
         setIsAdmin(adminStatus);
       } else {
         setIsAdmin(false);
@@ -41,7 +40,7 @@ export const AuthProvider = ({ children }) => {
   }, []);
   // Helper function to check admin email
   const checkIsAdmin = (email) => {
-    return adminEmails.includes(email.toLowerCase());
+    return isAdminEmail(email);
   };
   // Email verification configuration
   const actionCodeSettings = {
