@@ -74,6 +74,65 @@
   100% { transform: translateX(-50%); }
 }
 
+/* ─── Referral invite card (mirrors the app's Refer & Earn PromoCard) ─── */
+.ref-card-wrap {
+  position: relative;
+  animation: refFloat 3.2s ease-in-out infinite;
+}
+.ref-card {
+  background: linear-gradient(135deg, #E0708A 0%, #B4497A 55%, #5A2E6E 100%);
+  box-shadow: 0 18px 40px rgba(180, 73, 122, 0.32);
+}
+.ref-shine {
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 70px;
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0) 100%);
+  transform: translateX(-160px) skewX(-20deg);
+  animation: refShine 2.9s ease-in-out infinite 0.8s;
+  pointer-events: none;
+}
+.ref-emoji {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  line-height: 1;
+}
+.ref-emoji-tr { top: -14px; right: -6px; font-size: 26px; animation: refBobA 3.8s ease-in-out infinite; }
+.ref-emoji-bl { bottom: -12px; left: -8px; font-size: 30px; animation: refBobB 4.6s ease-in-out infinite; }
+.ref-gift { filter: drop-shadow(0 6px 10px rgba(0,0,0,0.18)); }
+
+/* Desktop: the card floats lower-left, so keep the corner emojis clear of the dismiss button */
+@media (min-width: 1024px) {
+  .ref-emoji-tr { right: auto; left: -8px; top: -14px; }
+  .ref-emoji-bl { left: auto; right: -6px; bottom: -12px; }
+  .ref-card { box-shadow: 0 24px 60px rgba(90, 46, 110, 0.35); }
+}
+
+@keyframes refFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes refBobA {
+  0%, 100% { transform: rotate(15deg) translateY(0); }
+  50% { transform: rotate(15deg) translateY(-8px); }
+}
+@keyframes refBobB {
+  0%, 100% { transform: rotate(-18deg) translateY(0); }
+  50% { transform: rotate(-18deg) translateY(-6px); }
+}
+@keyframes refShine {
+  0% { transform: translateX(-160px) skewX(-20deg); }
+  38%, 100% { transform: translateX(560px) skewX(-20deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ref-card-wrap, .ref-shine, .ref-emoji-tr, .ref-emoji-bl { animation: none; }
+  .ref-shine { display: none; }
+}
+
 /* Mobile Responsive Tweaks */
 @media (max-width: 640px) {
   .animate-marquee {

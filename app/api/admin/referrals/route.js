@@ -4,6 +4,16 @@ import { getLuciReferralDb } from '@/lib/luciReferralAdmin';
 
 export const dynamic = 'force-dynamic';
 
+// Referral Program V2, phase 1 data model (written only by Luci's Cloud Functions):
+//   referralAttributions/{referredUid}: { code, inviterId, referredId, status, createdAt, creditedAt?, voidReason? }
+//     status: 'attributed' (signed up) | 'credited' (registered a shop) | 'voided'
+//   referralPoints/{shopUid}: { inviterId, shopId, shopName, status, referredAt, earnedAt,
+//     monthKey, yearKey, flagged, signals: { reasons[], minutesSignupToShop, ... } }
+// A point shares its ID with the attribution of the user who registered the shop.
+// This admin view is read-only: points and statuses are never edited from here.
+
+const LIST_LIMIT = 300;
+
 const serialize = (value) => {
   if (value?.toDate) return value.toDate().toISOString();
   if (Array.isArray(value)) return value.map(serialize);
@@ -18,16 +28,24 @@ const serialize = (value) => {
 const getHandler = async () => {
   try {
     const db = getLuciReferralDb();
-    const snapshot = await db.collection('referralAttributions')
+    const attributions = await db.collection('referralAttributions')
       .orderBy('createdAt', 'desc')
-      .limit(300)
+      .limit(LIST_LIMIT)
       .get();
-    return NextResponse.json({
-      referrals: snapshot.docs.map((document) => ({
-        id: document.id,
-        ...serialize(document.data()),
-      })),
-    });
+
+    const pointRefs = attributions.docs.map((doc) => db.collection('referralPoints').doc(doc.id));
+    const points = pointRefs.length ? await db.getAll(...pointRefs) : [];
+    const pointById = new Map(
+      points.filter((snap) => snap.exists).map((snap) => [snap.id, serialize(snap.data())]),
+    );
+
+    const referrals = attributions.docs.map((doc) => ({
+      id: doc.id,
+      ...serialize(doc.data()),
+      point: pointById.get(doc.id) || null,
+    }));
+
+    return NextResponse.json({ referrals, limit: LIST_LIMIT });
   } catch (error) {
     console.error('[Referral admin] Failed to load referrals:', error);
     return NextResponse.json(
@@ -37,74 +55,4 @@ const getHandler = async () => {
   }
 };
 
-const patchHandler = async (request, adminUser) => {
-  let body;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: 'A JSON request body is required.' }, { status: 400 });
-  }
-
-  const { attributionId, rewardKey, channel, note = '' } = body || {};
-  if (
-    typeof attributionId !== 'string' ||
-    !/^(customer|shop)_[A-Za-z0-9:._-]+$/.test(attributionId) ||
-    !['inviter', 'referredShop'].includes(rewardKey) ||
-    (rewardKey === 'referredShop' && !attributionId.startsWith('shop_')) ||
-    typeof channel !== 'string' ||
-    !channel.trim() ||
-    channel.trim().length > 100 ||
-    typeof note !== 'string' ||
-    note.length > 500
-  ) {
-    return NextResponse.json({ error: 'Invalid fulfillment details.' }, { status: 400 });
-  }
-
-  try {
-    const db = getLuciReferralDb();
-    const referralRef = db.collection('referralAttributions').doc(attributionId);
-    const auditRef = referralRef.collection('audit').doc();
-    const fulfilledAt = new Date();
-
-    await db.runTransaction(async (transaction) => {
-      const referralSnapshot = await transaction.get(referralRef);
-      if (!referralSnapshot.exists) {
-        throw Object.assign(new Error('Referral not found.'), { status: 404 });
-      }
-
-      const referral = referralSnapshot.data();
-      const obligation = referral.rewardObligations?.[rewardKey];
-      if (!obligation || obligation.status !== 'eligible') {
-        throw Object.assign(new Error('This reward is not eligible for fulfillment.'), { status: 409 });
-      }
-
-      transaction.update(referralRef, {
-        [`rewardObligations.${rewardKey}.status`]: 'fulfilled',
-        [`rewardObligations.${rewardKey}.fulfilledAt`]: fulfilledAt,
-        [`rewardObligations.${rewardKey}.fulfilledBy`]: adminUser,
-        [`rewardObligations.${rewardKey}.fulfillmentChannel`]: channel.trim(),
-        [`rewardObligations.${rewardKey}.adminNote`]: note.trim(),
-        updatedAt: fulfilledAt,
-      });
-      transaction.create(auditRef, {
-        action: 'reward_fulfilled',
-        rewardKey,
-        performedBy: adminUser,
-        fulfillmentChannel: channel.trim(),
-        note: note.trim(),
-        createdAt: fulfilledAt,
-      });
-    });
-
-    return NextResponse.json({ success: true });
-  } catch (error) {
-    console.error('[Referral admin] Fulfillment update failed:', error);
-    return NextResponse.json(
-      { error: error.status ? error.message : 'Unable to update fulfillment status.' },
-      { status: error.status || 500 },
-    );
-  }
-};
-
 export const GET = withReferralAdmin(getHandler);
-export const PATCH = withReferralAdmin(patchHandler);
